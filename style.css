@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:#e9eef0;color:#1c2b33}
+.top{display:flex;gap:16px;align-items:center;background:#14313d;color:#f4efe4;padding:22px 5vw}
+.top h1{margin:2px 0 6px;font-size:clamp(24px,4vw,38px)}
+.kicker{margin:0;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#e8b13c;font-weight:bold}
+.sub{margin:0;max-width:760px;line-height:1.55;color:#c8d6da;font-size:15px}
+.logo{flex:0 0 auto}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 30px}
+.notice{background:#fdf3e3;border-left:5px solid #e0654a;padding:14px 16px;line-height:1.55;margin-bottom:16px;font-size:15px}
+.panel{background:#ffffff;border:1px solid #cfdadd;border-radius:12px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 12px;font-size:20px}
+.panel h3{margin:22px 0 10px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:14px;font-weight:bold}
+.chip{background:#eef3f4;color:#14313d;border:1.5px solid #9fb8bf;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit}
+.chip:hover{background:#14313d;color:#f4efe4}
+form label{display:block;font-size:14px;font-weight:bold;margin-bottom:13px}
+form input[type=text],form select{display:block;width:100%;margin-top:6px;padding:11px 12px;font-size:15px;border:2px solid #b7c9cd;border-radius:8px;background:#fbfdfd;font-family:inherit}
+form input[type=text]:focus,form select:focus{outline:3px solid #e8b13c;border-color:#14313d}
+.slider{margin-bottom:14px}
+.slider label{display:flex;justify-content:space-between;margin-bottom:4px}
+.slider label span{color:#b04a33}
+.slider input[type=range]{width:100%;accent-color:#e0654a}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#63787f}
+fieldset{border:1.5px solid #cfdadd;border-radius:8px;margin:6px 0 14px;padding:12px 14px}
+legend{font-weight:bold;font-size:14px;padding:0 6px}
+label.check{display:flex;gap:9px;align-items:center;font-weight:normal;margin-bottom:9px;cursor:pointer}
+label.check input{width:18px;height:18px;accent-color:#e0654a}
+button{font-family:inherit;font-weight:bold;background:#e0654a;color:#ffffff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin-right:8px}
+button:hover{background:#c24e35}
+button.ghost{background:transparent;color:#14313d;border:2px solid #14313d}
+button.ghost:hover{background:#14313d;color:#f4efe4}
+button.small{padding:8px 13px;font-size:13px;margin-top:10px}
+.error{color:#a63d2f;font-size:14px;min-height:18px;line-height:1.5}
+.status{color:#2e6f5e;font-size:14px;min-height:18px;line-height:1.5}
+.savedItem{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #dbe4e6;border-radius:9px;padding:11px 13px;margin-bottom:9px;background:#fbfdfd}
+.savedItem .name{font-weight:bold}
+.savedItem .meta{font-size:12.5px;color:#63787f;margin-top:2px}
+.savedItem .actions{display:flex;gap:7px;flex:0 0 auto}
+.savedItem button{padding:8px 12px;font-size:13px;margin:0}
+.empty{color:#63787f;font-size:14px;line-height:1.55}
+.chatHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #e3ebec;padding-bottom:12px;margin-bottom:12px}
+.chatName{font-size:19px;font-weight:bold}
+.chatRole{font-size:13.5px;color:#63787f}
+.badge{background:#fdf3e3;color:#8a5a12;border:1.5px solid #e8b13c;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:bold;white-space:nowrap}
+.chatLog{height:380px;overflow-y:auto;background:#f2f6f7;border:1px solid #dbe4e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:#ffffff;border:1px solid #d3dfe2;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:#14313d;color:#f4efe4;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .who{display:block;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;color:#b04a33}
+.msg.user .who{color:#e8b13c}
+.tryRow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0;font-size:13.5px;font-weight:bold}
+#chatForm{display:flex;gap:9px}
+#chatForm input{flex:1;margin:0}
+#chatForm button{margin:0}
+footer{text-align:center;padding:20px;font-weight:bold;letter-spacing:1px;color:#63787f;font-size:14px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.chatLog{height:320px}.badge{white-space:normal}}

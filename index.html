@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>263 Chatbot Personality Builder - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="8" fill="#14313d"/><path d="M12 14 H52 V42 H30 L18 54 V42 H12 Z" fill="none" stroke="#f4efe4" stroke-width="3.5" stroke-linejoin="round"/><circle cx="23" cy="28" r="3" fill="#e0654a"/><circle cx="32" cy="28" r="3" fill="#e8b13c"/><circle cx="41" cy="28" r="3" fill="#4aa37e"/><path d="M20 20 H44" stroke="#f4efe4" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 263 - AI</p>
+    <h1>Chatbot Personality Builder</h1>
+    <p class="sub">Design a chatbot personality - name, tone sliders, greeting, catchphrase and fallback style - then chat with a live preview that answers using your configuration. Save personalities and reload them any time.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> the preview bot is a local rule-based demo, not a cloud LLM and not deep learning. It matches keywords to a fixed set of intents (greeting, price, help, joke, goodbye and a few more) and shapes the reply with your tone settings. Anything outside those intents gets your chosen fallback reply. Nothing leaves your browser.
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1. Personality settings</h2>
+      <div class="presets">
+        <span>Sample presets:</span>
+        <button type="button" class="chip" data-preset="0">Shop Assistant</button>
+        <button type="button" class="chip" data-preset="1">Friendly Tutor</button>
+        <button type="button" class="chip" data-preset="2">Support Agent</button>
+      </div>
+      <form id="configForm" novalidate>
+        <label>Bot name
+          <input type="text" id="botName" maxlength="30" value="Nova">
+        </label>
+        <label>Role / tagline
+          <input type="text" id="botRole" maxlength="60" value="your friendly shop assistant">
+        </label>
+        <label>Greeting message
+          <input type="text" id="greeting" maxlength="140" value="Hello and welcome. How can I help you today?">
+        </label>
+        <label>Catchphrase (optional)
+          <input type="text" id="catchphrase" maxlength="80" value="Happy to help, always.">
+        </label>
+        <label>Fallback style (when the bot does not understand)
+          <select id="fallbackStyle">
+            <option value="apologetic">Apologetic - sorry, please rephrase</option>
+            <option value="playful">Playful - light joke, then redirect</option>
+            <option value="direct">Direct - short and to the point</option>
+            <option value="redirect">Redirect - list what it can do</option>
+          </select>
+        </label>
+
+        <div class="slider">
+          <label for="formality">Formality <span id="formalityVal"></span></label>
+          <input type="range" id="formality" min="0" max="100" step="5" value="50">
+          <div class="scale"><span>Casual</span><span>Formal</span></div>
+        </div>
+        <div class="slider">
+          <label for="humor">Humor <span id="humorVal"></span></label>
+          <input type="range" id="humor" min="0" max="100" step="5" value="40">
+          <div class="scale"><span>Serious</span><span>Playful</span></div>
+        </div>
+        <div class="slider">
+          <label for="verbosity">Verbosity <span id="verbosityVal"></span></label>
+          <input type="range" id="verbosity" min="0" max="100" step="5" value="50">
+          <div class="scale"><span>Brief</span><span>Detailed</span></div>
+        </div>
+        <div class="slider">
+          <label for="empathy">Empathy <span id="empathyVal"></span></label>
+          <input type="range" id="empathy" min="0" max="100" step="5" value="60">
+          <div class="scale"><span>Neutral</span><span>Warm</span></div>
+        </div>
+
+        <fieldset>
+          <legend>Traits</legend>
+          <label class="check"><input type="checkbox" id="useCatchphrase" checked> End replies with the catchphrase</label>
+          <label class="check"><input type="checkbox" id="askFollowUp" checked> Ask a follow-up question</label>
+          <label class="check"><input type="checkbox" id="signOff"> Sign off with the bot name</label>
+        </fieldset>
+
+        <p class="error" id="configError" role="alert"></p>
+        <button type="submit" id="applyBtn">Apply to preview</button>
+        <button type="button" id="saveBtn" class="ghost">Save personality</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <h3>Saved personalities</h3>
+      <div id="savedList"></div>
+    </section>
+
+    <section class="panel chatPanel">
+      <h2>2. Live preview</h2>
+      <div class="chatHead">
+        <div>
+          <div class="chatName" id="chatName">Nova</div>
+          <div class="chatRole" id="chatRole">your friendly shop assistant</div>
+        </div>
+        <span class="badge">Rule-based preview - not an LLM</span>
+      </div>
+      <div class="chatLog" id="chatLog" aria-live="polite"></div>
+      <div class="tryRow">
+        <span>Try:</span>
+        <button type="button" class="chip" data-try="Hello">Hello</button>
+        <button type="button" class="chip" data-try="What is the price?">What is the price?</button>
+        <button type="button" class="chip" data-try="Tell me a joke">Tell me a joke</button>
+        <button type="button" class="chip" data-try="I am feeling stressed today">I am feeling stressed</button>
+        <button type="button" class="chip" data-try="Blorp zibber quonk">Nonsense (fallback)</button>
+      </div>
+      <form id="chatForm">
+        <input type="text" id="chatInput" maxlength="500" placeholder="Type a message to your bot..." autocomplete="off">
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+      <p class="error" id="chatError" role="alert"></p>
+      <button type="button" id="resetChatBtn" class="ghost small">Restart conversation</button>
+    </section>
+  </div>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
